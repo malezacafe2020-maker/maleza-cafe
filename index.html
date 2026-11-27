@@ -16,7 +16,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
 
-  <script src="menu.data.js?v=20261119d"></script>
+  <script src="menu.data.js?v=20261127a"></script>
 
   <script>
     tailwind.config = {
@@ -820,11 +820,16 @@
 
       function renderSpecialCustomOptions(item, container) {
         document.getElementById('modal-base-price').textContent = 'Precio base: $' + item.price;
-        let html = renderModalHeroImage(item) + '<div class="bg-zinc-50 p-2.5 rounded-xl border border-zinc-200 mb-2"><p class="text-xs text-zinc-600 font-medium">Receta de autor: ' + item.desc + '</p></div>';
+        let html = renderModalHeroImage(item);
+        if (item.desc) {
+          html += '<div class="bg-zinc-50 p-2.5 rounded-xl border border-zinc-200 mb-2"><p class="text-xs text-zinc-600 font-medium">Receta de autor: ' + item.desc + '</p></div>';
+        }
         if (item.hasMatchaType) {
           html += renderMatchaTypeSelector();
         }
-        html += renderBobaToppingsCheckboxes('Toppings masticables opcionales (+ $15 c/u):');
+        if (item.cat !== 'temporada') {
+          html += renderBobaToppingsCheckboxes('Toppings masticables opcionales (+ $15 c/u):');
+        }
         html += renderCustomModifierBlock();
         container.innerHTML = html;
         window.updatePriceSubtotal();
