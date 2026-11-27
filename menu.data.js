@@ -101,10 +101,10 @@ window.MENU_DATA = [
 
   // ================= NUEVOS Y DE TEMPORADA =================
   { id: 'temp_frappe_jengi', cat: 'temporada', name: 'Frappé Jengi', price: 80, type: 'special_custom', desc: '' },
-  { id: 'temp_ponche', cat: 'temporada', name: 'Ponche', type: 'sized_flavor', prices: { 'Chico': 40, 'Grande': 55 }, desc: '' },
-  { id: 'temp_tisana_ponche', cat: 'temporada', name: 'Tisana sabor Ponche de fruta', type: 'sized_flavor', prices: { 'Chico': 50, 'Grande': 65 }, desc: '' },
-  { id: 'temp_esfera', cat: 'temporada', name: 'Esfera', type: 'sized_flavor', prices: { 'Chico': 65, 'Grande': 80 }, desc: '' },
+  { id: 'temp_ponche', cat: 'temporada', name: 'Ponche', price: 55, type: 'special_custom', desc: '' },
+  { id: 'temp_tisana_ponche', cat: 'temporada', name: 'Tisana sabor Ponche de fruta', price: 65, type: 'special_custom', desc: '' },
+  { id: 'temp_esfera', cat: 'temporada', name: 'Esfera', price: 80, type: 'special_custom', desc: '' },
   { id: 'temp_copo', cat: 'temporada', name: 'Copo', price: 85, type: 'special_custom', desc: '' },
-  { id: 'temp_fogata', cat: 'temporada', name: 'Fogata', type: 'sized_flavor', prices: { 'Chico': 70, 'Grande': 85 }, desc: '' },
+  { id: 'temp_fogata', cat: 'temporada', name: 'Fogata', price: 85, type: 'special_custom', desc: '' },
   { id: 'temp_fugaz', cat: 'temporada', name: 'Fugaz', price: 80, type: 'special_custom', desc: '' }
 ];
