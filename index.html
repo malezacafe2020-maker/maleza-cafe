@@ -16,7 +16,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
 
-  <script src="menu.data.js?v=20261209a"></script>
+  <script src="menu.data.js?v=20261209b"></script>
 
   <script>
     tailwind.config = {
@@ -669,6 +669,21 @@
         '</div>';
       }
 
+      // Selector de temperatura (Caliente o Frío) para Matcha Latte
+      function renderTempSelector() {
+        return '<div class="mb-3">' +
+          '<label class="font-semibold block text-xs text-zinc-700 mb-1.5">Temperatura:</label>' +
+          '<div class="grid grid-cols-2 gap-1.5 text-xs">' +
+            '<label class="flex items-center justify-between p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer text-amber-950 font-semibold">' +
+              '<span class="flex items-center gap-2"><input type="radio" name="opt_temp" value="Caliente" checked> 🔥 Caliente</span>' +
+            '</label>' +
+            '<label class="flex items-center justify-between p-2.5 rounded-xl bg-sky-50/70 border border-sky-200 cursor-pointer text-sky-950 font-semibold">' +
+              '<span class="flex items-center gap-2"><input type="radio" name="opt_temp" value="Frío"> 🧊 Frío</span>' +
+            '</label>' +
+          '</div>' +
+        '</div>';
+      }
+
       // Selector de tipo de Matcha (sin costo extra) para Cosmos, Crisantemo y Matcha Latte
       function renderMatchaTypeSelector() {
         return '<div class="mb-3">' +
@@ -748,6 +763,10 @@
           });
           html += '</div>';
 
+          if (item.hasTempOption) {
+            html += renderTempSelector();
+          }
+
           if (item.hasMatchaType) {
             html += renderMatchaTypeSelector();
           }
@@ -774,6 +793,8 @@
           renderCrepaSaladaOptions(item, c);
         } else if (item.type === 'rol_dulce') {
           renderRolDulceOptions(item, c);
+        } else if (item.type === 'rol_salado') {
+          renderRolSaladoOptions(item, c);
         } else if (item.type === 'banderilla') {
           document.getElementById('modal-base-price').textContent = "Selecciona relleno:";
           let html = renderModalHeroImage(item) + '<div class="space-y-1.5">';
@@ -1022,6 +1043,19 @@
         window.updatePriceSubtotal();
       }
 
+      function renderRolSaladoOptions(item, container) {
+        document.getElementById('modal-base-price').textContent = 'Precio base: $' + item.price;
+        let html = renderModalHeroImage(item) + '<div class="mb-3"><label class="font-semibold block text-xs text-zinc-700 mb-1.5">Elige especialidad:</label><div class="grid grid-cols-2 gap-1.5 text-xs">';
+        (item.flavors || []).forEach(function(fl, i) {
+          html += '<label class="flex items-center gap-2 p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 cursor-pointer hover:border-maleza font-semibold"><input type="radio" name="opt_flavor" value="' + fl + '" ' + (i === 0 ? 'checked' : '') + '><span>' + fl + '</span></label>';
+        });
+        html += '</div></div>';
+        html += '<div><label class="flex items-center justify-between p-3 rounded-xl border border-emerald-200 bg-emerald-50 cursor-pointer text-emerald-800"><span class="text-xs font-semibold flex items-center gap-2"><input type="checkbox" name="opt_cortesia" value="Salsa Macha"> ¿Agregar Salsa Macha artesanal?</span><span class="font-bold text-xs uppercase text-emerald-600">Cortesía</span></label></div>';
+        html += renderCustomModifierBlock();
+        container.innerHTML = html;
+        window.updatePriceSubtotal();
+      }
+
       window.checkMaxBases = function(max, currentCheckbox) {
         const checked = document.querySelectorAll('input[name="opt_base"]:checked');
         const alertBox = document.getElementById('base-limit-msg');
@@ -1110,6 +1144,10 @@
             price = parseInt(selected.dataset.price, 10);
             details.push('Tamaño: ' + selected.value);
           }
+          const temp = document.querySelector('input[name="opt_temp"]:checked');
+          if (temp) {
+            details.push('Temp: ' + temp.value);
+          }
           if (currentCustomItem.flavors) {
             const fl = document.querySelector('input[name="opt_flavor"]:checked');
             if (fl && fl.value !== 'Clásico' && fl.value !== 'Tradicional') {
@@ -1129,6 +1167,11 @@
           }
           const noCream = document.getElementById('item_no_cream');
           if (noCream && noCream.checked) details.push('Sin crema batida');
+        } else if (currentCustomItem.type === 'rol_salado') {
+          const fl = document.querySelector('input[name="opt_flavor"]:checked');
+          if (fl) details.push('Especialidad: ' + fl.value);
+          const cortesia = Array.from(document.querySelectorAll('input[name="opt_cortesia"]:checked')).map(function(x) { return x.value; });
+          if (cortesia.length > 0) details.push('Cortesía: ' + cortesia.join(', '));
         } else if (currentCustomItem.type.startsWith('crepa') || currentCustomItem.type.startsWith('rol')) {
           const bases = Array.from(document.querySelectorAll('input[name="opt_base"]:checked')).map(function(x) { return x.value; });
           if (bases.length > 0) details.push('Bases: ' + bases.join(', '));
