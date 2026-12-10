@@ -6,6 +6,7 @@ window.MENU_DATA = [
   { id: 'cr_sal_1', cat: 'crepas', name: 'Crepa Salada Clásica', price: 60, type: 'crepa_salada', desc: 'Jamón y queso Manchego' },
   { id: 'cr_sal_2', cat: 'crepas', name: 'Crepa Salada Peperoni', price: 60, type: 'crepa_salada', desc: 'Peperoni y queso Manchego' },
   { id: 'cr_sal_3', cat: 'crepas', name: 'Crepa Salada Hawaiana', price: 70, type: 'crepa_salada', desc: 'Jamón, queso Manchego y piña' },
+  { id: 'cr_sal_4', cat: 'crepas', name: 'Crepa Artemisa', price: 80, type: 'crepa_salada', desc: 'Crepa salada con champiñones' },
 
   { id: 'wf_dulce_1', cat: 'crepas', name: 'Waffle Belga Sencillo', price: 40, type: 'crepa_dulce', isWaffle: true, maxBases: 1, hasFruit: false, desc: '1 base a elegir + toque final de cortesía' },
   { id: 'wf_dulce_2', cat: 'crepas', name: 'Waffle Belga Doble', price: 45, type: 'crepa_dulce', isWaffle: true, maxBases: 2, hasFruit: false, desc: '2 bases a elegir + toque final de cortesía' },
@@ -16,15 +17,13 @@ window.MENU_DATA = [
 
   // ================= ROLES ARTESANALES =================
   { id: 'rol_canela', cat: 'roles', name: 'Rol de Canela Clásico', price: 45, type: 'rol_dulce', desc: 'Horneado artesanal con canela y glaseado' },
-  { id: 'rol_avellana', cat: 'roles', name: 'Rol de Avellana y Nuez', price: 55, type: 'rol_dulce', desc: 'Crema de avellanas y trozos de nuez' },
-  { id: 'rol_manzana', cat: 'roles', name: 'Rol de Manzana Canela', price: 55, type: 'rol_dulce', desc: 'Compota artesanal de manzana y canela' },
 
-  // ================= BANDERILLAS COREANAS =================
-  { id: 'ban_deliciosa', cat: 'banderillas', name: 'Monstera Deliciosa', type: 'banderilla', image: 'img/banderilla-deliciosa.webp', prices: { 'Salchicha': 70, 'Queso manchego': 80, 'Combinada': 75 }, desc: 'Cubierta crujiente de papa + panko' },
-  { id: 'ban_thai', cat: 'banderillas', name: 'Monstera Thai', type: 'banderilla', image: 'img/banderilla-thai.webp', prices: { 'Salchicha': 65, 'Queso manchego': 75, 'Combinada': 70 }, desc: 'Cubierta de ramen + panko' },
-  { id: 'ban_fuego', cat: 'banderillas', name: 'Monstera Fuego', type: 'banderilla', image: 'img/banderilla-fuego.webp', prices: { 'Salchicha': 60, 'Queso manchego': 70, 'Combinada': 65 }, desc: 'Empanizado flaming picante' },
-  { id: 'ban_clasica', cat: 'banderillas', name: 'Monstera Clásica', type: 'banderilla', image: 'img/banderilla-clasica.webp', prices: { 'Salchicha': 60, 'Queso manchego': 70, 'Combinada': 65 }, desc: 'Empanizado tradicional crujiente' },
-  { id: 'ban_mexi', cat: 'banderillas', name: 'Monstera Mexicheese', type: 'banderilla', image: 'img/banderilla-mexicheese.webp', prices: { 'Salchicha': 60, 'Queso manchego': 70, 'Combinada': 65 }, desc: 'Empanizado con queso y jalapeño' },
+  // ================= CHAPATAS =================
+  { id: 'chap_amapola', cat: 'chapatas', name: 'Amapola (Jamón Serrano)', price: 139, type: 'flavor_noshot', flavors: ['Ensalada', 'Papas chips'], desc: 'Jamón serrano, queso manchego, espinaca, lechuga y tomate cherry sazonado. Preparada al momento' },
+  { id: 'chap_narciso', cat: 'chapatas', name: 'Narciso (Pechuga de Pavo)', price: 119, type: 'flavor_noshot', flavors: ['Ensalada', 'Papas chips'], desc: 'Pechuga de pavo ahumada, queso manchego, lechuga y pepino. Preparada al momento' },
+  { id: 'chap_amaranto', cat: 'chapatas', name: 'Amaranto (Pechuga de Pollo)', price: 129, type: 'flavor_noshot', flavors: ['Ensalada', 'Papas chips'], desc: 'Pechuga de pollo a la plancha, queso manchego, espinaca, tomate cherry sazonado y cebolla. Preparada al momento' },
+  { id: 'chap_romero', cat: 'chapatas', name: 'Romero (Champiñones)', price: 119, type: 'flavor_noshot', flavors: ['Ensalada', 'Papas chips'], desc: 'Champiñones, tocino, queso manchego y vinagreta Maleza. Preparada al momento' },
+  { id: 'chap_roble', cat: 'chapatas', name: 'Roble (Carnes Frías)', price: 149, type: 'flavor_noshot', flavors: ['Ensalada', 'Papas chips'], desc: 'Pechuga de pavo, jamón serrano, salami, peperoni, tomate cherry sazonado y queso manchego. Preparada al momento' },
 
   // ================= LATTES ESPECIALES =================
   { id: 'esp_areca', cat: 'especiales', name: 'Areca (Coconut Latte)', price: 80, type: 'special_custom', image: 'img/areca.webp', desc: 'Bebida fría, espresso, leche cremosa y coco' },
@@ -67,7 +66,7 @@ window.MENU_DATA = [
     desc: 'Infusión especiada con leche cremosa (caliente o frío)'
   },
   { id: 'sin_matcha', cat: 'cafe', name: 'Matcha Latte', type: 'sized_flavor', prices: { 'Chico': 60, 'Grande': 75 }, hasMatchaType: true, desc: 'Té matcha ceremonial o azul con leche' },
-  { id: 'sin_tisana', cat: 'cafe', name: 'Tisana Frutal', price: 50, type: 'flavor_noshot', flavors: ['Frutos Rojos', 'Fresa-Kiwi'], desc: 'Infusión natural de frutas deshidratadas' },
+  { id: 'sin_tisana', cat: 'cafe', name: 'Tisana Frutal', type: 'sized_flavor', prices: { 'Chico': 50, 'Grande': 65 }, flavors: ['Frutos Rojos', 'Fresa-Kiwi'], desc: 'Infusión natural de frutas deshidratadas' },
 
   // Frappés, Sodas, Smoothies, Malteadas y Esquimos
   {
@@ -97,7 +96,29 @@ window.MENU_DATA = [
   { id: 'smo_frutal', cat: 'cafe', name: 'Smoothie', price: 60, type: 'flavor_noshot', hasBobaToppings: true, hasGreekYogurt: true, flavors: ['Coco', 'Mango'], desc: 'Granizado frutal cremoso' },
   { id: 'mal_clasica', cat: 'cafe', name: 'Malteada Clásica', price: 60, type: 'malteada', flavors: ['Fresa', 'Vainilla', 'Chocolate'], desc: 'Batido cremoso de helado con crema batida' },
   { id: 'mal_alcohol', cat: 'cafe', name: 'Malteada con Licor', price: 75, type: 'malteada', flavors: ['Rompope', 'Piña Colada', 'Baileys'], desc: 'Batido cremoso de helado con toque de licor' },
-  { id: 'esq_maleza', cat: 'cafe', name: 'Esquimo', price: 40, type: 'flavor_noshot', flavors: ['Café', 'Chocolate', 'Vainilla', 'Fresa', 'Chocolate Abuelita', 'Caramelo', 'Moka', 'Chai', 'Matcha', 'Taro'], desc: 'Bebida fría espumosa tradicional' },
+  {
+    id: 'esq_maleza',
+    cat: 'cafe',
+    name: 'Esquimo',
+    price: 40,
+    type: 'flavor_noshot',
+    flavors: ['Café', 'Chocolate', 'Vainilla', 'Fresa', 'Chocolate Abuelita', 'Caramelo', 'Moka', 'Chai', 'Matcha', 'Taro', 'Rompope', 'Piña Colada'],
+    flavorPrices: {
+      'Café': 40,
+      'Chocolate': 40,
+      'Vainilla': 40,
+      'Fresa': 40,
+      'Chocolate Abuelita': 40,
+      'Caramelo': 40,
+      'Moka': 40,
+      'Chai': 40,
+      'Matcha': 40,
+      'Taro': 40,
+      'Rompope': 50,
+      'Piña Colada': 50
+    },
+    desc: 'Bebida fría espumosa tradicional'
+  },
 
   // ================= NUEVOS Y DE TEMPORADA =================
   { id: 'temp_frappe_jengi', cat: 'temporada', name: 'Frappé Jengi', price: 80, type: 'special_custom', desc: '' },
@@ -106,5 +127,7 @@ window.MENU_DATA = [
   { id: 'temp_esfera', cat: 'temporada', name: 'Esfera', price: 80, type: 'special_custom', desc: '' },
   { id: 'temp_copo', cat: 'temporada', name: 'Copo', price: 85, type: 'special_custom', desc: '' },
   { id: 'temp_fogata', cat: 'temporada', name: 'Fogata', price: 85, type: 'special_custom', desc: '' },
-  { id: 'temp_fugaz', cat: 'temporada', name: 'Fugaz', price: 80, type: 'special_custom', desc: '' }
+  { id: 'temp_fugaz', cat: 'temporada', name: 'Fugaz', price: 80, type: 'special_custom', desc: '' },
+  { id: 'temp_muerdago', cat: 'temporada', name: 'Muérdago (Refresco Flotante)', price: 80, type: 'special_custom', desc: 'Refresco flotante con helado de vainilla' },
+  { id: 'temp_casita', cat: 'temporada', name: 'Casita', price: 120, type: 'special_custom', desc: 'Sabor Chocolate. Incluye galletas Oreo, crema para pegar, caramelos y galletas de jengibre decorativas' }
 ];
