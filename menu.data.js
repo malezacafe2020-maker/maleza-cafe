@@ -17,6 +17,7 @@ window.MENU_DATA = [
 
   // ================= ROLES ARTESANALES =================
   { id: 'rol_canela', cat: 'roles', name: 'Rol de Canela Clásico', price: 45, type: 'rol_dulce', desc: 'Horneado artesanal con canela y glaseado' },
+  { id: 'rol_salado', cat: 'roles', name: 'Rol Salado', price: 60, type: 'rol_salado', flavors: ['Peperoni', 'Hawaiano'], desc: 'Rol artesanal salado con especialidad a elegir' },
 
   // ================= CHAPATAS =================
   { id: 'chap_amapola', cat: 'chapatas', name: 'Amapola (Jamón Serrano)', price: 139, type: 'flavor_noshot', flavors: ['Ensalada', 'Papas chips'], desc: 'Jamón serrano, queso manchego, espinaca, lechuga y tomate cherry sazonado. Preparada al momento' },
@@ -65,7 +66,7 @@ window.MENU_DATA = [
     ],
     desc: 'Infusión especiada con leche cremosa (caliente o frío)'
   },
-  { id: 'sin_matcha', cat: 'cafe', name: 'Matcha Latte', type: 'sized_flavor', prices: { 'Chico': 60, 'Grande': 75 }, hasMatchaType: true, desc: 'Té matcha ceremonial o azul con leche' },
+  { id: 'sin_matcha', cat: 'cafe', name: 'Matcha Latte', type: 'sized_flavor', prices: { 'Chico': 60, 'Grande': 75 }, hasMatchaType: true, hasTempOption: true, desc: 'Té matcha ceremonial o azul con leche (caliente o frío)' },
   { id: 'sin_tisana', cat: 'cafe', name: 'Tisana Frutal', type: 'sized_flavor', prices: { 'Chico': 50, 'Grande': 65 }, flavors: ['Frutos Rojos', 'Fresa-Kiwi'], desc: 'Infusión natural de frutas deshidratadas' },
 
   // Frappés, Sodas, Smoothies, Malteadas y Esquimos
@@ -128,6 +129,6 @@ window.MENU_DATA = [
   { id: 'temp_copo', cat: 'temporada', name: 'Copo', price: 85, type: 'special_custom', desc: '' },
   { id: 'temp_fogata', cat: 'temporada', name: 'Fogata', price: 85, type: 'special_custom', desc: '' },
   { id: 'temp_fugaz', cat: 'temporada', name: 'Fugaz', price: 80, type: 'special_custom', desc: '' },
-  { id: 'temp_muerdago', cat: 'temporada', name: 'Muérdago (Refresco Flotante)', price: 80, type: 'special_custom', desc: 'Refresco flotante con helado de vainilla' },
+  { id: 'temp_muerdago', cat: 'temporada', name: 'Muérdago (Refresco Flotante)', price: 80, type: 'special_custom', desc: 'Coca-Cola flotante con helado de vainilla' },
   { id: 'temp_casita', cat: 'temporada', name: 'Casita', price: 120, type: 'special_custom', desc: 'Sabor Chocolate. Incluye galletas Oreo, crema para pegar, caramelos y galletas de jengibre decorativas' }
 ];
