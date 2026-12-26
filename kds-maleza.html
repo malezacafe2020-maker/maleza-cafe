@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -15,6 +15,7 @@
   
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+  <script src="menu.data.js?v=20261209b"></script>
 
   <script>
     tailwind.config = {
@@ -49,31 +50,41 @@
 <body class="text-zinc-800 antialiased min-h-screen flex flex-col items-center">
 
   <section id="kds-auth-screen" class="min-h-screen w-full flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl p-6 w-full max-w-sm text-center shadow-xl border border-zinc-200">
-      <span class="w-12 h-12 bg-maleza/10 text-maleza flex items-center justify-center rounded-full mx-auto text-xl mb-3">🔒</span>
-      <h3 class="font-serif font-bold text-xl text-maleza-dark">Acceso a Barra / Cocina</h3>
-      <p class="text-xs text-zinc-500 mb-5">Ingresa el PIN de seguridad del KDS</p>
-      <input type="password" id="kds-pin-input" inputmode="numeric" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter') window.unlockKDS()" class="text-center tracking-widest text-2xl font-mono font-bold w-36 mx-auto bg-zinc-100 border border-zinc-300 rounded-xl py-2 mb-4 focus:outline-none focus:border-maleza">
-      <button type="button" onclick="window.unlockKDS()" class="w-full bg-maleza hover:bg-maleza-dark text-white font-semibold text-sm py-3 rounded-xl shadow-md transition-all cursor-pointer">
-        Ingresar al Tablero
-      </button>
+    <div class="bg-white rounded-3xl overflow-hidden w-full max-w-sm text-center shadow-2xl border border-[#E2DDD0]">
+      <div class="h-32 w-full bg-[#2b3214] relative overflow-hidden">
+        <img src="img/portada-maleza.jpg" alt="Maleza Café" class="w-full h-full object-cover object-center" onerror="this.style.display='none'">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+        <span class="absolute bottom-2.5 inset-x-0 text-[10px] uppercase font-bold tracking-[0.24em] text-[#F4F2EB]/90">Barra &amp; Cocina</span>
+      </div>
+      <div class="p-6">
+        <h3 class="font-serif font-bold text-xl text-maleza-dark">Acceso al Tablero KDS</h3>
+        <p class="text-xs text-zinc-500 mt-0.5 mb-5">Ingresa el PIN de seguridad</p>
+        <input type="password" id="kds-pin-input" inputmode="numeric" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter') window.unlockKDS()" class="text-center tracking-widest text-2xl font-mono font-bold w-36 mx-auto bg-zinc-100 border border-zinc-300 rounded-xl py-2 mb-4 focus:outline-none focus:border-maleza">
+        <button type="button" onclick="window.unlockKDS()" class="w-full bg-maleza hover:bg-maleza-dark text-white font-semibold text-sm py-3 rounded-xl shadow-md transition-all cursor-pointer">
+          Ingresar al Tablero
+        </button>
+      </div>
     </div>
   </section>
 
   <main id="view-tablet" class="hidden p-4 w-full max-w-7xl">
-    <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm border border-zinc-200 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-maleza-dark flex items-center justify-center text-white text-[9px]">🌿</span>
-          <h2 class="font-serif text-xl font-bold text-maleza-dark">Pantalla de Comandas (KDS)</h2>
-          <span id="cloud-badge" class="text-[10px] bg-zinc-200 text-zinc-700 px-2 py-0.5 rounded-full font-medium">Iniciando...</span>
+    <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm border border-[#E2DDD0] flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl overflow-hidden border border-[#2F4832]/25 bg-[#2b3214] shadow-sm shrink-0">
+          <img src="img/portada-maleza.jpg" alt="Maleza Café" class="w-full h-full object-cover scale-125" onerror="this.style.display='none'">
         </div>
-        <div class="flex items-center gap-2 mt-0.5">
-          <span id="kds-active-date-label" class="text-xs font-semibold text-maleza-dark">Viendo: Hoy</span>
-          <span class="text-zinc-300">|</span>
-          <button type="button" onclick="window.openHistoryModal()" class="text-xs text-maleza-accent hover:underline font-semibold cursor-pointer">
-            Historial de Fechas
-          </button>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="font-serif text-xl font-bold text-maleza-dark leading-tight">maleza<span class="text-maleza-accent italic font-normal">.cafe</span> <span class="font-sans text-xs font-bold uppercase tracking-wider text-zinc-400 ml-1">KDS</span></h2>
+            <span id="cloud-badge" class="text-[10px] bg-zinc-200 text-zinc-700 px-2 py-0.5 rounded-full font-medium">Iniciando...</span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span id="kds-active-date-label" class="text-xs font-semibold text-maleza-dark">Viendo: Hoy</span>
+            <span class="text-zinc-300">|</span>
+            <button type="button" onclick="window.openHistoryModal()" class="text-xs text-maleza-accent hover:underline font-semibold cursor-pointer">
+              Historial de Fechas
+            </button>
+          </div>
         </div>
       </div>
 
@@ -115,6 +126,65 @@
       <div class="grid grid-cols-2 gap-2">
         <button type="button" onclick="window.confirmResetCut()" class="w-full bg-rose-700 hover:bg-rose-800 text-white font-semibold text-xs py-2.5 rounded-xl transition-all cursor-pointer shadow-sm">Confirmar</button>
         <button type="button" onclick="window.closeResetCutModal()" class="w-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-semibold text-xs py-2.5 rounded-xl transition-all cursor-pointer">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Editar Pedido (Caja / Barra) -->
+  <div id="edit-order-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-3xl max-h-[92vh] overflow-y-auto p-5 shadow-2xl border border-[#E2DDD0]">
+      <div class="flex justify-between items-center border-b border-zinc-100 pb-2.5 mb-3">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-maleza-dark">Editar Comanda</h3>
+          <p id="edit-order-id-label" class="text-[10px] text-zinc-400 font-mono"></p>
+        </div>
+        <button type="button" onclick="window.closeEditOrderModal()" class="text-zinc-400 hover:text-zinc-700 text-2xl leading-none px-1 cursor-pointer">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3 text-xs">
+        <div class="sm:col-span-1">
+          <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Cliente</label>
+          <input type="text" id="edit-client-name" class="w-full bg-[#FAF9F5] border border-zinc-200 rounded-xl px-2.5 py-2 font-semibold text-zinc-800 focus:outline-none focus:border-maleza">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Entrega</label>
+          <select id="edit-order-type" class="w-full bg-[#FAF9F5] border border-zinc-200 rounded-xl px-2 py-2 font-semibold text-zinc-800 focus:outline-none focus:border-maleza">
+            <option value="Para comer aquí">Para comer aquí</option>
+            <option value="Para llevar">Para llevar</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Pago</label>
+          <select id="edit-payment-method" class="w-full bg-[#FAF9F5] border border-zinc-200 rounded-xl px-2 py-2 font-semibold text-zinc-800 focus:outline-none focus:border-maleza">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia BBVA">Transferencia BBVA</option>
+            <option value="Tarjeta">Tarjeta</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1.5">Productos en la comanda</label>
+        <div id="edit-items-list" class="space-y-2"></div>
+      </div>
+
+      <div class="bg-[#FAF9F5] border border-[#E7E3D8] rounded-2xl p-3 mb-4">
+        <label class="block text-[10px] font-bold uppercase text-maleza-dark mb-1.5">Agregar producto rápido</label>
+        <div class="flex gap-2">
+          <select id="edit-quick-add-select" class="flex-1 min-w-0 bg-white border border-zinc-200 rounded-xl px-2.5 py-2 text-xs text-zinc-800 focus:outline-none focus:border-maleza"></select>
+          <button type="button" onclick="window.addQuickItemToEdit()" class="shrink-0 bg-maleza/10 hover:bg-maleza hover:text-white text-maleza-dark font-bold text-xs px-3 py-2 rounded-xl transition-colors cursor-pointer">+ Agregar</button>
+        </div>
+        <button type="button" onclick="window.addCustomItemToEdit()" class="mt-2 text-[11px] font-semibold text-maleza-accent hover:underline cursor-pointer">+ Agregar concepto libre (personalizado)</button>
+      </div>
+
+      <div class="border-t border-zinc-100 pt-3 flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold text-zinc-600">Nuevo Total:</span>
+        <span id="edit-order-total" class="font-serif font-bold text-xl text-maleza-accent">$0.00</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="window.closeEditOrderModal()" class="w-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-semibold text-xs py-2.5 rounded-xl cursor-pointer">Cancelar</button>
+        <button type="button" id="btn-save-edit-order" onclick="window.saveEditedOrder()" class="w-full bg-maleza hover:bg-maleza-dark text-white font-bold text-xs py-2.5 rounded-xl shadow-md cursor-pointer">Guardar Cambios</button>
       </div>
     </div>
   </div>
@@ -398,6 +468,193 @@
         }
       };
 
+      // ---- Edición de Comandas en KDS / Caja ----
+      let editingOrderId = null;
+      let editingItems = [];
+
+      function getMenuBasePrice(p) {
+        if (typeof p.price === 'number') return p.price;
+        if (p.prices && p.prices['Chico']) return p.prices['Chico'];
+        if (Array.isArray(p.prepOptions) && p.prepOptions.length > 0) return p.prepOptions[0].price || 0;
+        if (p.flavorPrices) {
+          const vals = Object.values(p.flavorPrices);
+          return vals.length > 0 ? vals[0] : 0;
+        }
+        return 0;
+      }
+
+      function populateQuickAddMenu() {
+        const sel = document.getElementById('edit-quick-add-select');
+        if (!sel) return;
+        const menu = Array.isArray(window.MENU_DATA) ? window.MENU_DATA : [];
+        if (menu.length === 0) {
+          sel.innerHTML = '<option value="">(Sin catálogo cargado)</option>';
+          return;
+        }
+        sel.innerHTML = menu.map(function(p) {
+          const base = getMenuBasePrice(p);
+          return '<option value="' + escapeHTML(p.id) + '">' + escapeHTML(p.name) + ' — $' + base + '</option>';
+        }).join('');
+      }
+
+      window.openEditOrderModal = function(id) {
+        const order = orders.find(function(o) { return o.id === id; });
+        if (!order) return;
+        editingOrderId = id;
+        editingItems = (order.items || []).map(function(it) {
+          const qty = Number(it.qty) > 0 ? Number(it.qty) : 1;
+          const total = Number(it.total) >= 0 ? Number(it.total) : (Number(it.price) || 0) * qty;
+          const unitPrice = Number(it.price) >= 0 && qty > 0 ? (total / qty) : total;
+          return {
+            id: it.id || ('edit_' + Date.now()),
+            name: it.name || '',
+            qty: qty,
+            price: Math.round(unitPrice * 100) / 100,
+            total: Math.round(total * 100) / 100,
+            details: it.details || ''
+          };
+        });
+
+        document.getElementById('edit-order-id-label').textContent = 'Comanda #' + id.slice(-5).toUpperCase();
+        document.getElementById('edit-client-name').value = order.clientName || '';
+        document.getElementById('edit-order-type').value = order.orderType || 'Para comer aquí';
+        document.getElementById('edit-payment-method').value = order.paymentMethod || 'Efectivo';
+
+        populateQuickAddMenu();
+        renderEditOrderItems();
+        document.getElementById('edit-order-modal').classList.remove('hidden');
+      };
+
+      window.closeEditOrderModal = function() {
+        document.getElementById('edit-order-modal').classList.add('hidden');
+        editingOrderId = null;
+        editingItems = [];
+      };
+
+      function renderEditOrderItems() {
+        const list = document.getElementById('edit-items-list');
+        const totalEl = document.getElementById('edit-order-total');
+        const sum = editingItems.reduce(function(s, it) { return s + (Number(it.total) || 0); }, 0);
+        if (totalEl) totalEl.textContent = '$' + sum.toFixed(2);
+        if (!list) return;
+
+        if (editingItems.length === 0) {
+          list.innerHTML = '<div class="p-3 text-center text-xs text-zinc-400 bg-zinc-50 rounded-xl border border-zinc-200">Agrega al menos un producto para guardar.</div>';
+          return;
+        }
+
+        list.innerHTML = editingItems.map(function(it, idx) {
+          return '<div class="bg-[#FAF9F5] border border-[#E7E3D8] rounded-xl p-2.5 text-xs space-y-2">' +
+            '<div class="flex items-center gap-2">' +
+              '<input type="text" value="' + escapeHTML(it.name) + '" onchange="window.updateEditItemField(' + idx + ', \'name\', this.value)" placeholder="Nombre del producto" class="flex-1 min-w-0 bg-white border border-zinc-200 rounded-lg px-2 py-1.5 font-semibold text-zinc-800 focus:outline-none focus:border-maleza">' +
+              '<button type="button" onclick="window.removeEditItem(' + idx + ')" title="Quitar" class="text-red-500 hover:bg-red-50 rounded-lg font-bold px-2 py-1 cursor-pointer">✕</button>' +
+            '</div>' +
+            '<input type="text" value="' + escapeHTML(it.details) + '" onchange="window.updateEditItemField(' + idx + ', \'details\', this.value)" placeholder="Detalles / sabor / notas (ej. Sabor: Moka)" class="w-full bg-white border border-zinc-200 rounded-lg px-2 py-1 text-[11px] text-zinc-600 focus:outline-none focus:border-maleza">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<div class="flex items-center gap-1">' +
+                '<button type="button" onclick="window.changeEditItemQty(' + idx + ', -1)" class="w-6 h-6 rounded-lg bg-white border border-zinc-300 font-bold text-zinc-700 cursor-pointer">−</button>' +
+                '<span class="w-6 text-center font-bold">' + it.qty + '</span>' +
+                '<button type="button" onclick="window.changeEditItemQty(' + idx + ', 1)" class="w-6 h-6 rounded-lg bg-white border border-zinc-300 font-bold text-zinc-700 cursor-pointer">+</button>' +
+              '</div>' +
+              '<div class="flex items-center gap-1.5">' +
+                '<span class="text-[10px] text-zinc-500">c/u $</span>' +
+                '<input type="number" min="0" step="1" value="' + it.price + '" onchange="window.updateEditItemField(' + idx + ', \'price\', this.value)" class="w-16 bg-white border border-zinc-200 rounded-lg px-1.5 py-1 font-bold text-right text-zinc-800 focus:outline-none focus:border-maleza">' +
+                '<span class="font-bold text-maleza-dark w-16 text-right">$' + (Number(it.total) || 0).toFixed(2) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      window.updateEditItemField = function(idx, field, val) {
+        const it = editingItems[idx];
+        if (!it) return;
+        if (field === 'price') {
+          const p = Math.max(0, parseFloat(val) || 0);
+          it.price = p;
+          it.total = Math.round(p * it.qty * 100) / 100;
+          renderEditOrderItems();
+        } else {
+          it[field] = String(val || '').trim();
+        }
+      };
+
+      window.changeEditItemQty = function(idx, delta) {
+        const it = editingItems[idx];
+        if (!it) return;
+        const nextQty = it.qty + delta;
+        if (nextQty <= 0) {
+          editingItems.splice(idx, 1);
+        } else {
+          it.qty = nextQty;
+          it.total = Math.round(it.price * nextQty * 100) / 100;
+        }
+        renderEditOrderItems();
+      };
+
+      window.removeEditItem = function(idx) {
+        editingItems.splice(idx, 1);
+        renderEditOrderItems();
+      };
+
+      window.addQuickItemToEdit = function() {
+        const sel = document.getElementById('edit-quick-add-select');
+        const menu = Array.isArray(window.MENU_DATA) ? window.MENU_DATA : [];
+        const p = menu.find(function(x) { return x.id === (sel ? sel.value : ''); });
+        if (!p) return;
+        const base = getMenuBasePrice(p);
+        editingItems.push({ id: p.id, name: p.name, qty: 1, price: base, total: base, details: '' });
+        renderEditOrderItems();
+      };
+
+      window.addCustomItemToEdit = function() {
+        editingItems.push({ id: 'custom_' + Date.now(), name: 'Concepto personalizado', qty: 1, price: 0, total: 0, details: '' });
+        renderEditOrderItems();
+      };
+
+      window.saveEditedOrder = async function() {
+        if (!editingOrderId) return;
+        const clientName = document.getElementById('edit-client-name').value.trim();
+        const orderType = document.getElementById('edit-order-type').value;
+        const paymentMethod = document.getElementById('edit-payment-method').value;
+
+        if (!clientName) return alert("Ingresa el nombre del cliente.");
+        if (editingItems.length === 0) return alert("La comanda debe tener al menos un producto.");
+        if (editingItems.some(function(i) { return !i.name; })) return alert("Todos los productos deben tener nombre.");
+
+        const newTotal = Math.round(editingItems.reduce(function(s, i) { return s + (Number(i.total) || 0); }, 0) * 100) / 100;
+        const payload = {
+          clientName: clientName,
+          orderType: orderType,
+          paymentMethod: paymentMethod,
+          items: editingItems,
+          total: newTotal
+        };
+
+        const btn = document.getElementById('btn-save-edit-order');
+        if (btn) { btn.disabled = true; btn.textContent = "Guardando..."; }
+
+        try {
+          if (isCloud && db) {
+            await db.collection("orders").doc(editingOrderId).update(payload);
+          } else {
+            const all = JSON.parse(SafeStorage.getItem('maleza_orders') || '[]');
+            const o = all.find(function(x) { return x.id === editingOrderId; });
+            if (o) {
+              Object.assign(o, payload);
+              SafeStorage.setItem('maleza_orders', JSON.stringify(all));
+              startKDSListener(selectedKdsDateStr);
+            }
+          }
+          window.closeEditOrderModal();
+        } catch (e) {
+          console.error("Error al guardar cambios de comanda:", e);
+          alert("No se pudieron guardar los cambios. Revisa tu conexión.");
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "Guardar Cambios"; }
+        }
+      };
+
       window.exportCurrentOrdersCSV = function(customFileName) {
         if (orders.length === 0) return alert("No hay pedidos para exportar en esta fecha.");
         let csv = "\uFEFFID,Fecha,Hora,Tipo,Cliente,Productos,Pago,Total,Estatus\n";
@@ -456,12 +713,16 @@
 
           let buttonsHtml = '';
           if (isPend) {
-            buttonsHtml = '<div class="grid grid-cols-2 gap-2">' +
+            buttonsHtml = '<div class="grid grid-cols-2 gap-2 mb-1.5">' +
               '<button type="button" onclick="window.updateOrderStatus(\'' + escapeHTML(o.id) + '\', \'preparing\')" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs py-2 rounded-xl font-semibold cursor-pointer">Iniciar Prep.</button>' +
-              '<button type="button" onclick="window.updateOrderStatus(\'' + escapeHTML(o.id) + '\', \'returned\')" class="w-full bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs py-2 rounded-xl font-semibold cursor-pointer">Devolver a Cliente</button>' +
-            '</div>';
+              '<button type="button" onclick="window.updateOrderStatus(\'' + escapeHTML(o.id) + '\', \'returned\')" class="w-full bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs py-2 rounded-xl font-semibold cursor-pointer">Devolver</button>' +
+            '</div>' +
+            '<button type="button" onclick="window.openEditOrderModal(\'' + escapeHTML(o.id) + '\')" class="w-full bg-[#F4F2EB] hover:bg-maleza hover:text-white text-maleza-dark border border-[#E2DDD0] text-xs py-1.5 rounded-xl font-semibold transition-colors cursor-pointer">✏️ Editar Pedido</button>';
           } else if (isPrep) {
-            buttonsHtml = '<button type="button" onclick="window.updateOrderStatus(\'' + escapeHTML(o.id) + '\', \'ready\')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs py-2 rounded-xl font-semibold cursor-pointer">Marcar Listo</button>';
+            buttonsHtml = '<div class="grid grid-cols-3 gap-2">' +
+              '<button type="button" onclick="window.updateOrderStatus(\'' + escapeHTML(o.id) + '\', \'ready\')" class="col-span-2 w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs py-2 rounded-xl font-semibold cursor-pointer">Marcar Listo</button>' +
+              '<button type="button" onclick="window.openEditOrderModal(\'' + escapeHTML(o.id) + '\')" class="w-full bg-[#F4F2EB] hover:bg-maleza hover:text-white text-maleza-dark border border-[#E2DDD0] text-xs py-2 rounded-xl font-semibold transition-colors cursor-pointer">✏️ Editar</button>' +
+            '</div>';
           } else if (isArch || isCanc) {
             buttonsHtml = '<span class="block w-full text-center text-zinc-400 text-[11px] py-1.5 font-semibold">Historial (No interactivo)</span>';
           } else {
@@ -524,6 +785,13 @@
       }
 
       function initKDS() {
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') {
+            window.closeEditOrderModal();
+            window.closeResetCutModal();
+            window.closeHistoryModal();
+          }
+        });
         if (SafeStorage.getSession('maleza_kds_unlocked') === 'true') {
           document.getElementById('kds-auth-screen').classList.add('hidden');
           showKDSScreen();

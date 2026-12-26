@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -65,76 +65,50 @@
     .animate-splash-content {
       animation: splashFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    @keyframes modalFadeIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel {
+      animation: modalFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .card-soft {
+      box-shadow: 0 2px 10px -4px rgba(32, 51, 34, 0.12), 0 1px 2px rgba(32, 51, 34, 0.05);
+    }
+    .card-soft:hover {
+      box-shadow: 0 8px 20px -8px rgba(32, 51, 34, 0.2), 0 2px 6px rgba(32, 51, 34, 0.06);
+    }
+    #welcome-splash {
+      background-color: #2b3214;
+    }
   </style>
 </head>
 <body class="text-zinc-800 antialiased pb-28 min-h-screen flex justify-center">
 
-  <!-- Pantalla de Bienvenida (Splash Screen) -->
-  <div id="welcome-splash" onclick="window.hideWelcomeSplash()" class="fixed inset-0 z-[60] bg-[#203322] text-[#F4F2EB] flex flex-col items-center justify-center p-6 transition-all duration-700 ease-in-out cursor-pointer select-none">
-    <div class="w-40 h-10 opacity-30 mb-6 flex justify-center">
-      <svg class="w-full h-full stroke-current" fill="none" stroke-width="1.2" viewBox="0 0 160 40">
-        <path d="M10 30 Q 45 5, 80 20 Q 115 5, 150 30"/>
-        <path d="M40 16 Q 48 6, 56 14 M120 16 Q 112 6, 104 14"/>
-        <circle cx="80" cy="12" r="2" fill="currentColor"/>
-      </svg>
-    </div>
-
-    <div class="animate-splash-content flex flex-col items-center text-center max-w-xs">
-      <div class="w-24 h-24 rounded-full bg-[#2F4832]/80 border border-[#F4F2EB]/25 flex items-center justify-center mb-5 shadow-2xl">
-        <svg class="w-14 h-14 text-[#F4F2EB]" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 64 64">
-          <path d="M32 34 C25 26, 20 16, 28 11 C32 9, 36 13, 32 22"/>
-          <path d="M32 34 C39 26, 44 16, 36 11 C32 9, 28 13, 32 22"/>
-          <path d="M32 34 C21 31, 13 24, 17 17 C20 12, 26 17, 29 26"/>
-          <path d="M32 34 C43 31, 51 24, 47 17 C44 12, 38 17, 35 26"/>
-          <path d="M32 34 C23 39, 16 37, 18 31 C19 27, 25 29, 30 32"/>
-          <path d="M32 34 C41 39, 48 37, 46 31 C45 27, 39 29, 34 32"/>
-          <path d="M32 34 L32 45"/>
-          <path d="M22 46 Q 32 41, 42 46"/>
-          <path d="M18 51 Q 32 45, 46 51"/>
-        </svg>
-      </div>
-
-      <h2 class="font-serif text-3xl font-bold tracking-tight text-[#F4F2EB] mb-1">
-        maleza<span class="text-[#B86543] italic font-normal">.cafe</span>
-      </h2>
-
-      <div class="w-12 h-[1px] bg-[#F4F2EB]/30 my-3"></div>
-
-      <p class="font-serif italic text-lg text-[#F4F2EB]/95 leading-snug">
-        Bienvenido a Maleza
-      </p>
-      <span class="mt-1.5 text-[10px] uppercase font-bold tracking-[0.24em] text-[#E2E8DD]/85">
-        Hecho a nuestro modo
+  <!-- Pantalla de Bienvenida (Portada Botánica Oficial) -->
+  <div id="welcome-splash" onclick="window.hideWelcomeSplash()" class="fixed inset-0 z-[60] flex flex-col items-center justify-center transition-all duration-700 ease-in-out cursor-pointer select-none overflow-hidden">
+    <img src="img/portada-maleza.jpg" alt="Maleza Café - Hecho a nuestro modo" class="absolute inset-0 w-full h-full object-cover object-center animate-splash-content" onerror="this.style.display='none'">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35 pointer-events-none"></div>
+    <div class="relative z-10 mt-auto mb-10 flex flex-col items-center text-center px-6 animate-splash-content">
+      <span class="px-4 py-1.5 rounded-full bg-[#203322]/75 backdrop-blur-sm border border-[#F4F2EB]/30 text-[10px] uppercase font-bold tracking-[0.22em] text-[#F4F2EB] shadow-lg">
+        Toca para ver el menú
       </span>
     </div>
-
-    <div class="w-40 h-10 opacity-30 mt-8 flex justify-center">
-      <svg class="w-full h-full stroke-current" fill="none" stroke-width="1.2" viewBox="0 0 160 40">
-        <path d="M10 10 Q 45 35, 80 20 Q 115 35, 150 10"/>
-        <circle cx="80" cy="28" r="2" fill="currentColor"/>
-      </svg>
-    </div>
-
-    <span class="absolute bottom-6 text-[10px] tracking-widest uppercase text-[#F4F2EB]/45">
-      @maleza.cafe
-    </span>
   </div>
 
   <div id="main-app-container" class="w-full max-w-md bg-[#F4F2EB] min-h-screen shadow-2xl relative flex flex-col border-x border-[#E2DDD0]">
 
-    <header id="client-header" class="sticky top-0 z-40 bg-[#F4F2EB]/95 backdrop-blur-md border-b border-[#E7E3D8] px-4 py-3">
-      <div class="flex flex-col items-center justify-center text-center">
-        <div class="flex items-center space-x-2">
-          <span class="w-6 h-6 rounded-full bg-maleza-dark flex items-center justify-center text-white text-[11px]">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-12 5 4-2 9-1 11-1-1 4-5 7-9 8 3-1 6-3 8-6-3 2-6 3-9 3-2 0-3.5-1-4-2 3-1 6-4 8-7z"/>
-            </svg>
-          </span>
-          <h1 class="font-serif font-bold text-2xl text-maleza-dark tracking-tight">maleza<span class="text-maleza-accent text-lg">.cafe</span></h1>
+    <header id="client-header" class="sticky top-0 z-40 bg-[#F4F2EB]/95 backdrop-blur-md border-b border-[#E2DDD0] px-4 py-2.5 shadow-sm">
+      <div class="flex items-center justify-center gap-2.5 text-center">
+        <div class="w-9 h-9 rounded-full overflow-hidden border border-[#2F4832]/25 shadow-sm shrink-0 bg-[#2b3214]">
+          <img src="img/portada-maleza.jpg" alt="Maleza Café" class="w-full h-full object-cover scale-125" onerror="this.style.display='none'">
         </div>
-        <span class="block text-[8.5px] uppercase font-bold tracking-[0.2em] text-maleza-light mt-0.5">
-          Hecho a nuestro modo, porque sí
-        </span>
+        <div class="text-left">
+          <h1 class="font-serif font-bold text-2xl leading-none text-maleza-dark tracking-tight">maleza<span class="text-maleza-accent text-lg italic font-normal">.cafe</span></h1>
+          <span class="block text-[8.5px] uppercase font-bold tracking-[0.18em] text-maleza-light mt-0.5">
+            Hecho a nuestro modo, porque sí
+          </span>
+        </div>
       </div>
     </header>
 
@@ -256,7 +230,7 @@
 
   <!-- Modal de Personalización y Vista Ampliada -->
   <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-5 shadow-2xl">
+    <div class="modal-panel bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-5 shadow-2xl">
       <div class="flex justify-between items-start border-b border-zinc-100 pb-2 mb-3">
         <div>
           <h3 id="modal-title" class="font-serif font-bold text-lg text-maleza-dark leading-tight"></h3>
@@ -279,7 +253,7 @@
 
   <!-- Modal del Carrito -->
   <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 shadow-2xl">
+    <div class="modal-panel bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 shadow-2xl">
       <div class="flex justify-between items-center border-b border-zinc-100 pb-2 mb-3">
         <h3 class="font-serif font-bold text-lg text-maleza-dark">Resumen de Comanda</h3>
         <button type="button" onclick="window.closeCartModal()" class="text-zinc-400 text-2xl leading-none p-1 cursor-pointer">&times;</button>
@@ -468,6 +442,29 @@
         return priceDisplay;
       }
 
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getCategoryIconBadge(cat) {
+        const iconMap = {
+          'temporada': { bg: 'bg-amber-50 text-amber-800 border-amber-200/70', svg: '<path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>' },
+          'crepas': { bg: 'bg-[#F4F2EB] text-maleza-dark border-[#E2DDD0]', svg: '<ellipse cx="12" cy="8" rx="7" ry="2.5"/><path d="M5 8v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V8"/><path d="M5 12v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/>' },
+          'roles': { bg: 'bg-orange-50/70 text-[#8F4A2E] border-orange-200/60', svg: '<path d="M4 13c0-3.5 3.5-6 8-6s8 2.5 8 6v3c0 1.5-1.5 2.5-3.5 2.5h-9C5.5 18.5 4 17.5 4 16v-3z"/><path d="M12 12c1.5 0 2.5-1 2.5-2s-1.2-2-2.8-2c-2.2 0-3.7 1.5-3.7 3.5"/>' },
+          'chapatas': { bg: 'bg-emerald-50/80 text-maleza-dark border-emerald-200/60', svg: '<path d="M3 11c0-3 3.5-5 9-5s9 2 9 5H3z"/><path d="M4 14c1.5 0 2-1 3.5-1s2 1 3.5 1 2-1 3.5-1 2 1 3.5 1 2-1 2-1"/><path d="M4 16h16v1.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V16z"/>' },
+          'cafe': { bg: 'bg-[#EEF1EC] text-maleza-dark border-[#D3DACF]', svg: '<path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M4 19h13"/>' }
+        };
+        const cfg = iconMap[cat] || { bg: 'bg-[#F4F2EB] text-maleza-dark border-[#E2DDD0]', svg: '<path d="M12 3C7 8 5 12 5 15a7 7 0 0 0 14 0c0-3-2-7-7-12z"/>' };
+        return '<div class="w-11 h-11 shrink-0 rounded-xl border flex items-center justify-center mr-3 ' + cfg.bg + '">' +
+          '<svg class="w-5 h-5 stroke-current" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">' + cfg.svg + '</svg>' +
+        '</div>';
+      }
+
       // Tarjeta en Mosaico (2 columnas) alineada y con respaldo de marca centrado
       function renderMosaicCard(p) {
         const priceDisplay = getPriceDisplay(p);
@@ -477,23 +474,23 @@
 
         const imageBlock = p.image
           ? '<div class="w-full aspect-square bg-[#203322] overflow-hidden relative">' +
-              '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy" onerror="this.outerHTML=\'<div class=\\\'w-full h-full flex flex-col items-center justify-center p-3 text-[#F4F2EB]\\\'>\'+\'<span class=\\\'font-serif font-bold text-sm\\\'>maleza<span class=\\\'text-[#B86543] italic font-normal\\\'>.cafe</span></span></div>\'" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">' +
+              '<img src="' + p.image + '" alt="' + escapeHTML(p.name) + '" loading="lazy" onerror="this.outerHTML=\'<div class=\\\'w-full h-full flex flex-col items-center justify-center p-3 text-[#F4F2EB]\\\'>\'+\'<span class=\\\'font-serif font-bold text-sm\\\'>maleza<span class=\\\'text-[#B86543] italic font-normal\\\'>.cafe</span></span></div>\'" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">' +
             '</div>'
           : '<div class="w-full aspect-square bg-[#203322] overflow-hidden relative">' + fallbackBadge + '</div>';
 
-        return '<div onclick="window.handleProductClick(\'' + p.id + '\')" class="group bg-white rounded-2xl shadow-sm border border-zinc-200 overflow-hidden flex flex-col justify-between h-full cursor-pointer active:scale-[0.98] transition-all">' +
+        return '<div onclick="window.handleProductClick(\'' + p.id + '\')" class="group bg-white rounded-2xl card-soft border border-[#E7E3D8] overflow-hidden flex flex-col justify-between h-full cursor-pointer active:scale-[0.98] transition-all">' +
           '<div>' +
             imageBlock +
             '<div class="p-2.5 pb-1.5">' +
-              '<div class="flex items-start justify-between gap-1 mb-1 min-h-[2rem]">' +
-                '<h4 class="font-bold text-xs text-zinc-900 leading-tight line-clamp-2">' + p.name + '</h4>' +
-                '<span class="font-bold text-maleza text-xs shrink-0">' + priceDisplay + '</span>' +
+              '<div class="flex flex-col gap-0.5 mb-1 min-h-[2.6rem]">' +
+                '<h4 class="font-bold text-xs text-zinc-900 leading-snug line-clamp-2">' + escapeHTML(p.name) + '</h4>' +
+                '<span class="font-serif font-bold text-maleza-accent text-xs">' + priceDisplay + '</span>' +
               '</div>' +
-              '<p class="text-[10.5px] text-zinc-500 line-clamp-2 leading-snug min-h-[1.75rem]">' + p.desc + '</p>' +
+              (p.desc ? '<p class="text-[10.5px] text-zinc-500 line-clamp-2 leading-snug min-h-[1.75rem]">' + escapeHTML(p.desc) + '</p>' : '') +
             '</div>' +
           '</div>' +
           '<div class="px-2.5 pb-2.5 pt-1 mt-auto">' +
-            '<span class="block w-full text-center bg-[#F4F2EB] group-hover:bg-maleza group-hover:text-white text-zinc-700 text-[11px] font-semibold py-1.5 rounded-xl transition-colors">' +
+            '<span class="block w-full text-center bg-[#F4F2EB] group-hover:bg-maleza group-hover:text-white text-maleza-dark text-[11px] font-bold py-1.5 rounded-xl transition-colors">' +
               (p.type === 'simple' ? 'Pedir +' : 'Opciones +') +
             '</span>' +
           '</div>' +
@@ -504,26 +501,28 @@
       function renderCard(p, badgeCategory) {
         let imageHtml = '';
         if (p.image) {
-          imageHtml = '<div class="w-16 h-16 shrink-0 rounded-xl overflow-hidden bg-zinc-100 border border-zinc-200/60 shadow-inner mr-3">' +
-            '<img src="' + p.image + '" alt="' + p.name + '" onerror="this.parentElement.remove()" class="w-full h-full object-cover">' +
+          imageHtml = '<div class="w-14 h-14 shrink-0 rounded-xl overflow-hidden bg-zinc-100 border border-[#E7E3D8] shadow-inner mr-3">' +
+            '<img src="' + p.image + '" alt="' + escapeHTML(p.name) + '" onerror="this.parentElement.remove()" class="w-full h-full object-cover">' +
           '</div>';
+        } else {
+          imageHtml = getCategoryIconBadge(p.cat);
         }
         
         const priceDisplay = getPriceDisplay(p);
 
-        return '<div onclick="window.handleProductClick(\'' + p.id + '\')" class="bg-white rounded-2xl p-3 shadow-sm border border-zinc-200 flex items-center justify-between cursor-pointer active:scale-[0.99] transition-all">' +
-          '<div class="flex items-center flex-1 min-w-0 pr-3">' +
+        return '<div onclick="window.handleProductClick(\'' + p.id + '\')" class="group bg-white rounded-2xl p-3 card-soft border border-[#E7E3D8] flex items-center justify-between cursor-pointer active:scale-[0.99] transition-all">' +
+          '<div class="flex items-center flex-1 min-w-0 pr-2.5">' +
             imageHtml +
             '<div class="flex-1 min-w-0">' +
-              (badgeCategory ? '<span class="inline-block text-[9px] uppercase tracking-wider font-bold text-maleza bg-maleza/10 px-2 py-0.5 rounded-md mb-1">' + badgeCategory + '</span>' : '') +
-              '<div class="flex items-baseline justify-between mb-0.5">' +
-                '<h4 class="font-bold text-xs text-zinc-900 truncate pr-1">' + p.name + '</h4>' +
-                '<span class="font-bold text-maleza text-xs shrink-0">' + priceDisplay + '</span>' +
+              (badgeCategory ? '<span class="inline-block text-[9px] uppercase tracking-wider font-bold text-maleza bg-maleza/10 px-2 py-0.5 rounded-md mb-1">' + escapeHTML(badgeCategory) + '</span>' : '') +
+              '<div class="flex items-baseline justify-between gap-2 mb-0.5">' +
+                '<h4 class="font-bold text-[12.5px] text-zinc-900 leading-snug line-clamp-2">' + escapeHTML(p.name) + '</h4>' +
+                '<span class="font-serif font-bold text-maleza-accent text-xs shrink-0">' + priceDisplay + '</span>' +
               '</div>' +
-              '<p class="text-[11px] text-zinc-500 line-clamp-2 leading-snug pr-2">' + p.desc + '</p>' +
+              (p.desc ? '<p class="text-[11px] text-zinc-500 line-clamp-2 leading-snug pr-1">' + escapeHTML(p.desc) + '</p>' : '') +
             '</div>' +
           '</div>' +
-          '<button type="button" onclick="event.stopPropagation(); window.handleProductClick(\'' + p.id + '\')" class="shrink-0 bg-[#F4F2EB] hover:bg-maleza hover:text-white active:bg-maleza-dark active:text-white text-zinc-700 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer">' +
+          '<button type="button" onclick="event.stopPropagation(); window.handleProductClick(\'' + p.id + '\')" class="shrink-0 bg-[#F4F2EB] group-hover:bg-maleza group-hover:text-white active:bg-maleza-dark active:text-white text-maleza-dark text-[11px] font-bold px-3 py-2 rounded-xl transition-colors cursor-pointer">' +
             (p.type === 'simple' ? 'Pedir +' : 'Opciones +') +
           '</button>' +
         '</div>';
@@ -1261,6 +1260,25 @@
         cart.splice(idx, 1);
         updateCartUI();
         renderCartModalItems();
+        if (cart.length === 0) {
+          window.closeCartModal();
+        }
+      };
+
+      window.updateCartItemQty = function(idx, delta) {
+        const it = cart[idx];
+        if (!it) return;
+        const unitPrice = it.qty > 0 ? (it.total / it.qty) : (it.price || 0);
+        const newQty = (it.qty || 1) + delta;
+        if (newQty <= 0) {
+          window.removeCartItem(idx);
+          return;
+        }
+        it.qty = newQty;
+        it.price = unitPrice;
+        it.total = Math.round(unitPrice * newQty * 100) / 100;
+        updateCartUI();
+        renderCartModalItems();
       };
 
       function updateCartUI() {
@@ -1273,12 +1291,31 @@
 
       function renderCartModalItems() {
         const list = document.getElementById('cart-items-list');
+        const submitBtn = document.getElementById('btn-submit-order');
         const total = cart.reduce(function(s, i) { return s + i.total; }, 0);
         document.getElementById('cart-checkout-total').textContent = '$' + total.toFixed(2);
+        if (submitBtn) {
+          submitBtn.disabled = cart.length === 0;
+          submitBtn.classList.toggle('opacity-50', cart.length === 0);
+          submitBtn.classList.toggle('cursor-not-allowed', cart.length === 0);
+        }
+        if (cart.length === 0) {
+          list.innerHTML = '<div class="p-4 text-center text-xs text-zinc-400 bg-[#FAF9F5] rounded-xl border border-zinc-200">Tu comanda está vacía.</div>';
+          return;
+        }
         list.innerHTML = cart.map(function(it, idx) {
-          return '<div class="flex justify-between items-center p-2.5 bg-[#FAF9F5] rounded-xl border border-zinc-200 text-xs">' +
-            '<div><strong>' + it.qty + 'x ' + it.name + '</strong> ($' + it.total + ') ' + (it.details ? '<p class="text-[10px] text-zinc-500">' + it.details + '</p>' : '') + '</div>' +
-            '<button type="button" onclick="window.removeCartItem(' + idx + ')" class="text-red-500 font-bold px-2 cursor-pointer">✕</button>' +
+          return '<div class="flex justify-between items-center gap-2 p-2.5 bg-[#FAF9F5] rounded-xl border border-[#E7E3D8] text-xs">' +
+            '<div class="flex-1 min-w-0">' +
+              '<strong class="text-maleza-dark">' + escapeHTML(it.name) + '</strong>' +
+              '<span class="font-bold text-maleza-accent ml-1.5">$' + Number(it.total || 0).toFixed(2) + '</span>' +
+              (it.details ? '<p class="text-[10px] text-zinc-500 mt-0.5 leading-snug">' + escapeHTML(it.details) + '</p>' : '') +
+            '</div>' +
+            '<div class="flex items-center gap-1 shrink-0">' +
+              '<button type="button" onclick="window.updateCartItemQty(' + idx + ', -1)" class="w-6 h-6 rounded-lg bg-white border border-zinc-300 text-zinc-700 font-bold leading-none flex items-center justify-center hover:bg-zinc-100 cursor-pointer">−</button>' +
+              '<span class="w-5 text-center font-bold text-maleza-dark">' + escapeHTML(it.qty) + '</span>' +
+              '<button type="button" onclick="window.updateCartItemQty(' + idx + ', 1)" class="w-6 h-6 rounded-lg bg-white border border-zinc-300 text-zinc-700 font-bold leading-none flex items-center justify-center hover:bg-zinc-100 cursor-pointer">+</button>' +
+              '<button type="button" onclick="window.removeCartItem(' + idx + ')" title="Eliminar" class="text-red-500 hover:bg-red-50 rounded-lg font-bold px-1.5 py-1 cursor-pointer ml-0.5">✕</button>' +
+            '</div>' +
           '</div>';
         }).join('');
       }
@@ -1594,6 +1631,12 @@
         initWelcomeSplash();
         renderProducts('crepas');
         checkActiveClientOrder();
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') {
+            window.closeCustomModal();
+            window.closeCartModal();
+          }
+        });
       }
 
       if (document.readyState === 'loading') {
